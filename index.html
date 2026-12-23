@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多角形ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="eyebrow">Interior Angle Explorer</span>
+    <h1>三角形は180°、四角形は360°。<br>では2.5角形は？</h1>
+    <p>
+      n角形の内角の和は (n − 2) × 180° で決まる。この n を整数から解き放ち、
+      外角 360°/n だけ向きを変えながら辺を引き続けたら何が起きるかを、実際に描いて確かめるための道具。
+      有理数 n = p/q は p 本の辺・q 周でぴたり閉じて星型多角形になり、それ以外は閉じずに螺旋として伸びていく。
+    </p>
+  </header>
+
+  <div class="workspace">
+    <div class="stack">
+      <div class="panel">
+        <div>
+          <div class="field-label">
+            <span>角の数 n</span>
+            <span class="n-readout" id="nReadout">n = 2.5</span>
+          </div>
+          <input type="range" id="nSlider" min="1.5" max="15" step="0.1" value="2.5" aria-label="角の数 n">
+          <div class="slider-ticks"><span>1.5</span><span>15</span></div>
+        </div>
+
+        <div>
+          <span class="chip-group-label">ふつうの多角形</span>
+          <div class="chips" id="regularChips"></div>
+        </div>
+        <div>
+          <span class="chip-group-label">星型になる n</span>
+          <div class="chips" id="starChips"></div>
+        </div>
+
+        <div>
+          <span class="chip-group-label">描き方</span>
+          <div class="mode-switch" id="modeSwitch">
+            <button data-mode="auto" class="active">自動判定</button>
+            <button data-mode="star">星型で閉じる</button>
+            <button data-mode="spiral">螺旋のまま</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel formula-panel">
+        <span class="formula-title">この n がつくる角度</span>
+        <div class="formula-row">
+          <span class="k">外角 = 360° ÷ n</span>
+          <span class="v" id="fExterior">144.0°</span>
+        </div>
+        <div class="formula-row">
+          <span class="k">内角 = 180° − 外角</span>
+          <span class="v" id="fInterior">36.0°</span>
+        </div>
+        <div class="formula-row hero">
+          <span class="k">内角の和 = (n − 2) × 180°</span>
+          <span class="v" id="fSum">90.0°</span>
+        </div>
+        <div class="note" id="fNote">
+          n = <b>5/2</b>(既約分数)。5 本の辺を描くと 2 周してぴったり出発点に戻るため、五芒星として閉じます。
+        </div>
+      </div>
+    </div>
+
+    <div class="panel canvas-panel">
+      <div class="canvas-head">
+        <span class="canvas-title">作図: <b id="drawSummary">五芒星 {5/2} ・ 5辺 ・ 2周</b></span>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--marker-start)"></i>開始点</span>
+          <span id="endLegend"><i class="dot" style="background:var(--marker-end)"></i>終了点(未接続)</span>
+        </div>
+      </div>
+      <div class="canvas-frame">
+        <svg id="stage" viewBox="0 0 100 100"></svg>
+      </div>
+    </div>
+  </div>
+
+  <footer>外角×辺の本数=1周(360°の整数倍)というルールだけで、螺旋も星型多角形も同じ式から生まれる。</footer>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
